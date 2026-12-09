@@ -661,7 +661,7 @@ with right:
     t                 = threshold_for_disease(selected_disease, risk_thresholds)
 
     mc1, mc2 = st.columns(2)
-    mc1.metric("Predicted cases (next recorded outbreak)", f"{predicted_cases:.1f}")
+    mc1.metric("Predicted cases (next record)", f"{predicted_cases:.1f}")
     mc2.metric("Hotspot score",                   f"{hscore:.1f}/100")
     mc3, mc4 = st.columns(2)
     mc3.markdown(
@@ -804,10 +804,13 @@ st.divider()
 st.subheader("Model feature importance")
 if os.path.exists(FEATURE_IMPORTANCE_PATH):
     fi  = pd.read_csv(FEATURE_IMPORTANCE_PATH).head(20)
+    fi["feature"] = fi["feature"].str.replace("num__", "", regex=False).str.replace("cat__", "", regex=False)
     fig = px.bar(
         fi.sort_values("importance"), x="importance", y="feature",
         orientation="h", title="Top 20 classifier features",
     )
+    fig.update_yaxes(dtick=1, automargin=True)   # show every feature label
+    fig.update_layout(height=650)
     st.plotly_chart(fig, width="stretch")
 else:
     st.info("Feature importance file not found. Run train_model.py again.")
