@@ -1,0 +1,95 @@
+raw rows 8985; modelling rows 6027; LAI imputed 1516; preci imputed 98
+ test_year  n_test  rf_acc  major_acc  locf_acc  rf_f1  major_f1  locf_f1  rf_bal  major_bal  disp_acc  disp_bal  disp_f1  mae_rf  r2_rf  mae_locf  r2_locf  mae_hist  r2_hist
+      2017     469   0.537      0.516     0.503  0.450     0.227    0.462   0.452      0.333     0.484     0.451    0.447  42.291  0.386    45.601    0.560    92.926   -0.232
+      2018     363   0.526      0.501     0.501  0.446     0.223    0.462   0.457      0.333     0.518     0.479    0.481  53.089  0.156    63.331    0.076    88.778    0.019
+      2019     362   0.583      0.555     0.486  0.444     0.238    0.418   0.444      0.333     0.489     0.392    0.382  26.144  0.184    32.671   -0.511    78.736   -3.105
+      2020      81   0.568      0.642     0.531  0.321     0.261    0.398   0.336      0.333     0.519     0.351    0.329  26.083  0.021    45.160   -1.877   100.484   -2.402
+      2021     190   0.695      0.711     0.563  0.479     0.277    0.430   0.481      0.333     0.611     0.530    0.518  28.640  0.246    38.163    0.071    78.348   -0.668
+      2022      51   0.529      0.510     0.549  0.414     0.225    0.456   0.419      0.333     0.431     0.404    0.414  41.868  0.103    45.706    0.286    59.318   -0.137
+
+Mean:
+ rf_acc        0.573
+major_acc     0.572
+locf_acc      0.522
+rf_f1         0.426
+major_f1      0.242
+locf_f1       0.438
+rf_bal        0.431
+major_bal     0.333
+disp_acc      0.509
+disp_bal      0.435
+disp_f1       0.429
+mae_rf       36.353
+r2_rf         0.183
+mae_locf     45.105
+r2_locf      -0.232
+mae_hist     83.098
+r2_hist      -1.088
+
+SD:
+ rf_acc        0.064
+major_acc     0.085
+locf_acc      0.030
+rf_f1         0.055
+major_f1      0.022
+locf_f1       0.027
+rf_bal        0.051
+major_bal     0.000
+disp_acc      0.059
+disp_bal      0.065
+disp_f1       0.068
+mae_rf       11.090
+r2_rf         0.126
+mae_locf     10.350
+r2_locf       0.879
+mae_hist     14.410
+r2_hist       1.329
+
+Pooled one-versus-rest sensitivity/specificity of the displayed category (Table 7d):
+   cls  n_observed  sensitivity  sens_lo  sens_hi  specificity  spec_lo  spec_hi  tp  fn  fp   tn
+   Low         838        0.591    0.557    0.623        0.655    0.618    0.690 495 343 234  444
+Medium         398        0.550    0.501    0.598        0.576    0.547    0.605 219 179 474  644
+  High         280        0.207    0.164    0.258        0.971    0.960    0.979  58 222  36 1200
+train <=2019 / test 2020-2022; n test = 322; support {'Low': 213, 'Medium': 66, 'High': 43}
+Table 9 classifier: acc 0.630 bal 0.433 macro-F1 0.433
+  Low: P 0.732 R 0.845 F1 0.784 n 213
+  Medium: P 0.256 R 0.152 F1 0.190 n 66
+  High: P 0.351 R 0.302 F1 0.325 n 43
+Regressor MAE 30.51 R2 0.178
+Table 11 (diseases with >=15 test records):
+  Acute Diarrhoeal Disease n=185 acc 0.551 macro-F1 0.412 MAE 32.19 R2 0.089
+  Chikungunya n=35 acc 0.800 macro-F1 0.296 MAE 14.50 R2 -1.039
+  Dengue n=73 acc 0.699 macro-F1 0.436 MAE 16.64 R2 0.506
+  Malaria n=19 acc 0.895 macro-F1 0.315 MAE 31.36 R2 -0.014
+Table 12 ablation:
+     model   metric  with_climate  without_climate
+ Regressor      MAE        30.510           29.779
+ Regressor       R2         0.178            0.251
+Classifier Accuracy         0.630            0.624
+Classifier Macro-F1         0.433            0.463
+
+Table 13 hotspot sensitivity:
+                                 scheme  rho_vs_original  rho_vs_next_cases
+         Original (0.50/0.25/0.15/0.10)              NaN              0.221
+                      Equal (0.25 each)            0.908              0.144
+    Case-dominant (0.70/0.10/0.10/0.10)            0.841              0.348
+ Climate-dominant (0.20/0.20/0.40/0.20)            0.863              0.122
+No data-support term (0.55/0.28/0.17/0)            0.967              0.212
+Table 3 (days between consecutive records, n=7164):
+count    7164.0
+mean      310.8
+std       504.2
+min         0.0
+10%         2.0
+25%        14.8
+50%        89.0
+75%       371.0
+90%       879.7
+95%      1357.0
+99%      2459.5
+max      4387.0
+Predictor-to-target interval, modelling rows: n=6027 median 75 IQR 13-340
+
+real	2m23.161s
+user	2m22.527s
+sys	0m0.264s

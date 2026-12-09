@@ -1,0 +1,9 @@
+# Version-pinned environment used to run evaluate_rolling_origin.py, evaluate_deployed.py and train_model.py
+# (Python 3.12.3)
+pandas==3.0.6
+numpy==2.5.4
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.2
+joblib==1.6.0
+requests==2.34.2

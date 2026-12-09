@@ -1,0 +1,17 @@
+train <=2019 / test 2020-2022; n test = 322; support {'Low': 213, 'Medium': 66, 'High': 43}
+Table 9 classifier: acc 0.630 bal 0.433 macro-F1 0.433
+  Low: P 0.732 R 0.845 F1 0.784 n 213
+  Medium: P 0.256 R 0.152 F1 0.190 n 66
+  High: P 0.351 R 0.302 F1 0.325 n 43
+Regressor MAE 30.51 R2 0.178
+Table 11 (diseases with >=15 test records):
+  Acute Diarrhoeal Disease n=185 acc 0.551 macro-F1 0.412 MAE 32.19 R2 0.089
+  Chikungunya n=35 acc 0.800 macro-F1 0.296 MAE 14.50 R2 -1.039
+  Dengue n=73 acc 0.699 macro-F1 0.436 MAE 16.64 R2 0.506
+  Malaria n=19 acc 0.895 macro-F1 0.315 MAE 31.36 R2 -0.014
+Table 12 ablation:
+     model   metric  with_climate  without_climate
+ Regressor      MAE        30.510           29.779
+ Regressor       R2         0.178            0.251
+Classifier Accuracy         0.630            0.624
+Classifier Macro-F1         0.433            0.463

@@ -1,0 +1,6 @@
+scheme,rho_vs_original,rho_vs_next_cases
+Original (0.50/0.25/0.15/0.10),,0.221
+Equal (0.25 each),0.908,0.144
+Case-dominant (0.70/0.10/0.10/0.10),0.841,0.348
+Climate-dominant (0.20/0.20/0.40/0.20),0.863,0.122
+No data-support term (0.55/0.28/0.17/0),0.967,0.212

@@ -1,0 +1,5 @@
+Time-based split: train ≤ 2019, test > 2019
+NOTE: Metrics are in-distribution only (EpiClim dataset). Open-Meteo weather at inference is out-of-distribution.
+MAE:      27.5264
+RMSE:     65.2969
+R2 Score: 0.1473

@@ -1,0 +1,9 @@
+,deployed,train_only
+Accuracy,0.5353,0.5385
+Balanced_accuracy,0.4482,0.4385
+Macro_F1,0.4402,0.433
+Recall_Low,0.5941,0.6135
+Recall_Medium,0.5797,0.5312
+Recall_High,0.1707,0.1707
+MAE,27.5264,
+R2,0.1473,

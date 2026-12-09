@@ -1,0 +1,5 @@
+model,metric,with_climate,without_climate
+Regressor,MAE,30.5101,29.7788
+Regressor,R2,0.178,0.2512
+Classifier,Accuracy,0.6304,0.6242
+Classifier,Macro-F1,0.4333,0.4625

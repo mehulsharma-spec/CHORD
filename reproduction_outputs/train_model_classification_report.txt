@@ -1,0 +1,14 @@
+Time-based split: train ≤ 2019, test > 2019
+
+NOTE: Metrics reflect in-distribution (EpiClim) performance only.
+Model is used at inference with Open-Meteo weather inputs — a domain not present in training.
+
+              precision    recall  f1-score   support
+
+        High       0.29      0.29      0.29        41
+         Low       0.75      0.81      0.78       202
+      Medium       0.36      0.28      0.31        69
+
+    accuracy                           0.62       312
+   macro avg       0.47      0.46      0.46       312
+weighted avg       0.60      0.62      0.61       312
